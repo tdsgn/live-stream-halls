@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#010101" />
+    <title>Модерация онлайна — Форум ТИШИНА 2.0</title>
+    <meta name="description" content="Управление счётчиком онлайна в залах форума." />
+    <meta property="og:title" content="Модерация онлайна — Форум ТИШИНА 2.0" />
+    <meta property="og:description" content="Управление счётчиком онлайна в залах форума." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="https://forumtishina.online/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/forum.css" />
+  </head>
+  <body>
+    <main class="page">
+    <header class="topbar">
+      <a class="brand" href="https://forumtishina.online/">
+        <span class="brand__name">ТИШИНА<span class="brand__badge">2.0</span></span>
+        <span class="brand__sub">время перемен</span>
+      </a>
+      <div class="topbar__right">
+        <span class="pill"><span class="live-dot"></span> REC · ONLINE</span>
+        <span class="topbar__meta">17.09.2026 · 11:00 МСК</span>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow"><span class="dash"></span> // модерация</div>
+      <h1 class="h1">Онлайн в залах</h1>
+      <p class="lead">Задайте число вручную или нажмите кнопку. В залах счётчик плавно перейдёт к новому значению
+        примерно за 15 секунд и дальше будет случайно меняться в диапазоне «число … число + 100».</p>
+    </section>
+    <section class="admin">
+      <div class="admin-row">
+        <div class="admin-row__head">
+          <div class="admin-row__title">Зал 1</div>
+          <form class="admin-form" data-hall="1">
+            <input class="admin-input" type="number" min="0" step="1" id="input-1" placeholder="число" />
+            <button class="btn btn--primary" type="submit">Применить</button>
+          </form>
+          <div class="admin-current">сейчас: <b id="current-1">—</b></div>
+        </div>
+        <div class="admin-buttons"><button class="btn btn--ghost" data-hall="1" data-value="300">300</button><button class="btn btn--ghost" data-hall="1" data-value="500">500</button><button class="btn btn--ghost" data-hall="1" data-value="800">800</button><button class="btn btn--ghost" data-hall="1" data-value="1000">1000</button><button class="btn btn--ghost" data-hall="1" data-value="1200">1200</button><button class="btn btn--ghost" data-hall="1" data-value="1500">1500</button><button class="btn btn--ghost" data-hall="1" data-value="2000">2000</button><button class="btn btn--ghost" data-hall="1" data-value="3000">3000</button><button class="btn btn--ghost" data-hall="1" data-value="3300">3300</button><button class="btn btn--ghost" data-hall="1" data-value="3500">3500</button><button class="btn btn--ghost" data-hall="1" data-value="4000">4000</button></div>
+      </div><div class="admin-row">
+        <div class="admin-row__head">
+          <div class="admin-row__title">Зал 2</div>
+          <form class="admin-form" data-hall="2">
+            <input class="admin-input" type="number" min="0" step="1" id="input-2" placeholder="число" />
+            <button class="btn btn--primary" type="submit">Применить</button>
+          </form>
+          <div class="admin-current">сейчас: <b id="current-2">—</b></div>
+        </div>
+        <div class="admin-buttons"><button class="btn btn--ghost" data-hall="2" data-value="300">300</button><button class="btn btn--ghost" data-hall="2" data-value="500">500</button><button class="btn btn--ghost" data-hall="2" data-value="800">800</button><button class="btn btn--ghost" data-hall="2" data-value="1000">1000</button><button class="btn btn--ghost" data-hall="2" data-value="1200">1200</button><button class="btn btn--ghost" data-hall="2" data-value="1500">1500</button><button class="btn btn--ghost" data-hall="2" data-value="2000">2000</button><button class="btn btn--ghost" data-hall="2" data-value="3000">3000</button><button class="btn btn--ghost" data-hall="2" data-value="3300">3300</button><button class="btn btn--ghost" data-hall="2" data-value="3500">3500</button><button class="btn btn--ghost" data-hall="2" data-value="4000">4000</button></div>
+      </div><div class="admin-row">
+        <div class="admin-row__head">
+          <div class="admin-row__title">Зал 3</div>
+          <form class="admin-form" data-hall="3">
+            <input class="admin-input" type="number" min="0" step="1" id="input-3" placeholder="число" />
+            <button class="btn btn--primary" type="submit">Применить</button>
+          </form>
+          <div class="admin-current">сейчас: <b id="current-3">—</b></div>
+        </div>
+        <div class="admin-buttons"><button class="btn btn--ghost" data-hall="3" data-value="300">300</button><button class="btn btn--ghost" data-hall="3" data-value="500">500</button><button class="btn btn--ghost" data-hall="3" data-value="800">800</button><button class="btn btn--ghost" data-hall="3" data-value="1000">1000</button><button class="btn btn--ghost" data-hall="3" data-value="1200">1200</button><button class="btn btn--ghost" data-hall="3" data-value="1500">1500</button><button class="btn btn--ghost" data-hall="3" data-value="2000">2000</button><button class="btn btn--ghost" data-hall="3" data-value="3000">3000</button><button class="btn btn--ghost" data-hall="3" data-value="3300">3300</button><button class="btn btn--ghost" data-hall="3" data-value="3500">3500</button><button class="btn btn--ghost" data-hall="3" data-value="4000">4000</button></div>
+      </div>
+      <div class="admin-status" id="status"></div>
+    </section>
+    <footer class="footer">
+      <div>© 2026 Тишина · Онлайн-форум ТИШИНА 2.0 · 17.09.2026 · 11:00 МСК</div>
+      <div class="footer__muted">Партнёр по брендингу, сайтам и трансляции — digital-агентство
+        <a href="https://tdsgn.ru" target="_blank" rel="noopener noreferrer">Студия Т</a>
+      </div>
+    </footer>
+    <script src="../assets/admin.js"></script>
+    </main>
+  </body>
+</html>
