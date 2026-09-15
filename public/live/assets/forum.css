@@ -467,6 +467,14 @@ a.switch__item:hover {
   border-radius: var(--radius);
   padding: 24px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+  transition: border-color 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.mod:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
 }
 
 .mod__top {
@@ -548,17 +556,18 @@ a.switch__item:hover {
   text-align: center;
   display: flex;
   flex-direction: column;
+  gap: 14px;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  transition: border-color 0.2s ease;
+  text-decoration: none;
+  color: inherit;
 }
 
+.sponsor:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+}
 .sponsor .eyebrow {
-  justify-content: center;
-}
-
-.sponsor__link {
-  display: inline-flex;
   justify-content: center;
 }
 
