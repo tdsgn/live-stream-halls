@@ -29,38 +29,47 @@
       </div>
     </header>
     <nav class="switch"><span class="switch__item is-active" aria-current="page">Зал 1</span><a class="switch__item" href="../hall-2/">Зал 2</a><a class="switch__item" href="../hall-3/">Зал 3</a></nav>
-    <section class="hero">
-      <div class="eyebrow"><span class="dash"></span> // online forum · прямой эфир</div>
-      <h1 class="h1">Зал №1 <span class="pill pill--live"><span class="live-dot"></span> LIVE</span></h1>
-      <ul class="sections"><li><span class="num">01</span>Аналитика рынка</li><li><span class="num">02</span>Коммерческая недвижимость</li><li><span class="num">03</span>Земля и развитие территорий</li></ul>
+    <section class="hero hero--hall">
+      <div class="hero__main">
+        <div class="eyebrow"><span class="dash"></span> // online forum · прямой эфир</div>
+        <h1 class="h1">Зал №1 <span class="pill pill--live"><span class="live-dot"></span> LIVE</span></h1>
+        <ul class="sections"><li><span class="num">01</span>Аналитика рынка</li><li><span class="num">02</span>Коммерческая недвижимость</li><li><span class="num">03</span>Земля и развитие территорий</li></ul>
+      </div>
+      <aside class="mod">
+        <div class="mod__top">
+          <div class="mod__hall">ЗАЛ №1</div>
+          <span class="pill"><span class="live-dot"></span> LIVE</span>
+        </div>
+        <div class="mod__divider"></div>
+        <div class="eyebrow eyebrow--live">// модератор:</div>
+        <div class="mod__body">
+          <div class="mod__text">
+            <div class="mod__name">Максим Повтарев</div>
+            <div class="mod__role">Основатель федеральной сети «Мегасклад»</div>
+          </div>
+          <img class="mod__photo" src="https://forumtishina.online/media/speakers/maksim-povtarev.jpg" alt="Максим Повтарев" />
+        </div>
+      </aside>
     </section>
 
     <section class="stage">
-      <div class="stage__player">
-        <div class="player">
+      <div class="chatandzoom">
+        <div class="zoomdiv">
           <div style="position: relative; padding-top: 56.25%; width: 100%"><iframe src="https://kinescope.io/embed/0cE4ZbDGWkY7JLazk6eUoy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; screen-wake-lock;" frameborder="0" allowfullscreen style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></iframe></div>
         </div>
+        <div class="chatdiv">
+          <iframe src="https://kinescope.io/chat/0cE4ZbDGWkY7JLazk6eUoy" allow="fullscreen" frameborder="0" allowfullscreen width="100%" height="100%"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="belowstage belowstage--solo">
+      <div class="belowstage__narrow">
         <div class="counter">
           <div class="counter__value" id="online-value" data-hall="1">—</div>
           <div class="counter__label">Сейчас онлайн на форуме</div>
         </div>
-        <div class="mod">
-          <img class="mod__photo" src="https://forumtishina.online/media/speakers/maksim-povtarev.jpg" alt="Максим Повтарев" />
-          <div>
-            <div class="eyebrow">// модератор зала</div>
-            <div class="mod__name">Максим Повтарев</div>
-            <div class="mod__role">Основатель федеральной сети «Мегасклад»</div>
-          </div>
-        </div>
       </div>
-      <aside class="stage__chat">
-        <div class="chat">
-          <div class="chat__head"><span class="live-dot"></span> Чат зала №1</div>
-          <div class="chat__frame">
-            <iframe src="https://kinescope.io/chat/0cE4ZbDGWkY7JLazk6eUoy" allow="fullscreen" frameborder="0" allowfullscreen width="100%" height="100%"></iframe>
-          </div>
-        </div>
-      </aside>
     </section>
 
     <section class="section">
