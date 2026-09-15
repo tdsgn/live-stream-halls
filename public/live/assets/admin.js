@@ -44,7 +44,7 @@
         if (!r.ok) throw new Error("bad status");
         var out = document.getElementById("current-" + hall);
         if (out) out.textContent = value;
-        say("Готово: зал " + hall + " — " + value + "–" + (value + 100) + ". В залах число перейдёт за ~15 секунд.");
+        say("Готово: зал " + hall + " — " + value + "–" + (value + 50) + ". В залах число перейдёт за ~15 секунд пачками.");
       })
       .catch(function () {
         say("Не удалось сохранить. Попробуйте ещё раз.");
