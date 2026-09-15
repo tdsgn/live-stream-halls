@@ -14,7 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      hall_counters: {
+        Row: {
+          base: number
+          hall: number
+          updated_at: string
+        }
+        Insert: {
+          base?: number
+          hall: number
+          updated_at?: string
+        }
+        Update: {
+          base?: number
+          hall?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
