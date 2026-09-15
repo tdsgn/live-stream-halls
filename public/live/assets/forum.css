@@ -151,7 +151,7 @@ a {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin: 8px 0 36px;
+  margin: 8px 0 48px;
 }
 
 .switch__item {
@@ -189,7 +189,7 @@ a.switch__item:hover {
 
 /* hero */
 .hero {
-  padding: 8px 0 40px;
+  padding: 16px 0 56px;
 }
 
 .eyebrow {
@@ -271,7 +271,7 @@ a.switch__item:hover {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-bottom: 64px;
+  margin-top: 40px;
 }
 
 .hall-card {
