@@ -14,7 +14,7 @@
   var STORE = "forum-online";
 
   var base = null; // базовое число из админки
-  var shown = null; // отображаемое число
+  var shown = 0; // отображаемое число
   var timer = null; // таймер пошагового перехода
 
   function format(n) {
@@ -49,6 +49,10 @@
     return base + Math.floor(Math.random() * (SPREAD + 1));
   }
 
+  function targetForBase() {
+    return base === 0 ? 0 : pick();
+  }
+
   function stepTo(target) {
     if (timer) clearInterval(timer);
     var from = shown === null ? target : shown;
@@ -70,8 +74,8 @@
   }
 
   function fetchBase() {
-    // apikey передаём в адресе: некоторые серверы/прокси срезают заголовки
-    return fetch(API + "?apikey=" + KEY + "&hall=eq." + hall + "&select=base&t=" + Date.now(), {
+    // В адресе допустимы только параметры PostgREST: посторонний cache-buster даёт ошибку PGRST100.
+    return fetch(API + "?apikey=" + encodeURIComponent(KEY) + "&hall=eq." + hall + "&select=base", {
       cache: "no-store",
     })
       .then(function (r) {
@@ -87,11 +91,11 @@
           if (cached && cached.base === next && cached.shown >= next && cached.shown <= next + SPREAD) {
             render(cached.shown);
           } else {
-            render(pick());
+            render(targetForBase());
           }
         } else if (next !== base) {
           base = next;
-          stepTo(pick()); // переход пачками: 5 шагов по 3 сек
+          stepTo(targetForBase()); // переход пачками: 5 шагов по 3 сек
         }
       })
       .catch(function () {});
@@ -100,6 +104,6 @@
   fetchBase();
   setInterval(fetchBase, 10000); // следим за изменениями из админки
   setInterval(function () {
-    if (base !== null && timer === null) render(pick()); // каждые 30 сек новое число в диапазоне
+    if (base > 0 && timer === null) render(pick()); // каждые 30 сек новое число в диапазоне
   }, 30000);
 })();

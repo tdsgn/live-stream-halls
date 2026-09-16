@@ -11,10 +11,11 @@
   }
 
   function load() {
-    fetch(API + "?apikey=" + KEY + "&hall=eq.1&select=base&t=" + Date.now(), {
+    fetch(API + "?apikey=" + encodeURIComponent(KEY) + "&hall=eq.1&select=base", {
       cache: "no-store",
     })
       .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error(t || "HTTP " + r.status); });
         return r.json();
       })
       .then(function (rows) {
@@ -27,7 +28,7 @@
 
   function save(value) {
     say("Сохраняем: " + value + " …");
-    fetch(API + "?apikey=" + KEY + "&hall=gt.0", {
+    fetch(API + "?apikey=" + encodeURIComponent(KEY) + "&hall=eq.1", {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
