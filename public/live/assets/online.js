@@ -13,7 +13,7 @@
   var hall = "1";
   var STORE = "forum-online";
 
-  var base = 0; // до первого успешного ответа показываем ноль
+  var base = null; // базовое число из админки
   var shown = 0; // отображаемое число
   var timer = null; // таймер пошагового перехода
 
@@ -101,7 +101,6 @@
       .catch(function () {});
   }
 
-  render(0);
   fetchBase();
   setInterval(fetchBase, 10000); // следим за изменениями из админки
   setInterval(function () {
