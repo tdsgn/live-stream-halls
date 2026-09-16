@@ -39,7 +39,15 @@
       .then(function (r) {
         if (!r.ok) return r.text().then(function (t) { throw new Error(t || "HTTP " + r.status); });
         if (current) current.textContent = value;
-        say("Готово: " + value + "–" + (value + 50) + ". Во всех залах число перейдёт за ~15 секунд пачками.");
+        say(
+          "Готово: " +
+            value +
+            ". Во всех залах число перейдёт за ~15 секунд, затем каждые 10 секунд ±1…5, но не выходя за " +
+            Math.max(0, value - 200) +
+            "–" +
+            (value + 200) +
+            "."
+        );
       })
       .catch(function (err) {
         say("Не удалось сохранить. " + (err && err.message ? err.message : "Попробуйте ещё раз."));
