@@ -13,8 +13,8 @@
   var hall = "1";
   var STORE = "forum-online";
 
-  var base = null; // базовое число из админки
-  var shown = null; // отображаемое число
+  var base = 0; // до первого успешного ответа показываем ноль
+  var shown = 0; // отображаемое число
   var timer = null; // таймер пошагового перехода
 
   function format(n) {
@@ -70,8 +70,8 @@
   }
 
   function fetchBase() {
-    // apikey передаём в адресе: некоторые серверы/прокси срезают заголовки
-    return fetch(API + "?apikey=" + KEY + "&hall=eq." + hall + "&select=base&t=" + Date.now(), {
+    // В адресе допустимы только параметры PostgREST: посторонний cache-buster даёт ошибку PGRST100.
+    return fetch(API + "?apikey=" + encodeURIComponent(KEY) + "&hall=eq." + hall + "&select=base", {
       cache: "no-store",
     })
       .then(function (r) {
@@ -97,6 +97,7 @@
       .catch(function () {});
   }
 
+  render(0);
   fetchBase();
   setInterval(fetchBase, 10000); // следим за изменениями из админки
   setInterval(function () {
