@@ -49,6 +49,10 @@
     return base + Math.floor(Math.random() * (SPREAD + 1));
   }
 
+  function targetForBase() {
+    return base === 0 ? 0 : pick();
+  }
+
   function stepTo(target) {
     if (timer) clearInterval(timer);
     var from = shown === null ? target : shown;
@@ -87,11 +91,11 @@
           if (cached && cached.base === next && cached.shown >= next && cached.shown <= next + SPREAD) {
             render(cached.shown);
           } else {
-            render(pick());
+            render(targetForBase());
           }
         } else if (next !== base) {
           base = next;
-          stepTo(pick()); // переход пачками: 5 шагов по 3 сек
+          stepTo(targetForBase()); // переход пачками: 5 шагов по 3 сек
         }
       })
       .catch(function () {});
@@ -101,6 +105,6 @@
   fetchBase();
   setInterval(fetchBase, 10000); // следим за изменениями из админки
   setInterval(function () {
-    if (base !== null && timer === null) render(pick()); // каждые 30 сек новое число в диапазоне
+    if (base > 0 && timer === null) render(pick()); // каждые 30 сек новое число в диапазоне
   }, 30000);
 })();
