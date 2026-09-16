@@ -11,8 +11,7 @@
   }
 
   function load() {
-    fetch(API + "?hall=eq.1&select=base", {
-      headers: { apikey: KEY, Authorization: "Bearer " + KEY },
+    fetch(API + "?apikey=" + KEY + "&hall=eq.1&select=base&t=" + Date.now(), {
       cache: "no-store",
     })
       .then(function (r) {
@@ -28,23 +27,21 @@
 
   function save(value) {
     say("Сохраняем: " + value + " …");
-    fetch(API + "?hall=gt.0", {
+    fetch(API + "?apikey=" + KEY + "&hall=gt.0", {
       method: "PATCH",
       headers: {
-        apikey: KEY,
-        Authorization: "Bearer " + KEY,
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },
       body: JSON.stringify({ base: value, updated_at: new Date().toISOString() }),
     })
       .then(function (r) {
-        if (!r.ok) throw new Error("bad status");
+        if (!r.ok) return r.text().then(function (t) { throw new Error(t || "HTTP " + r.status); });
         if (current) current.textContent = value;
         say("Готово: " + value + "–" + (value + 50) + ". Во всех залах число перейдёт за ~15 секунд пачками.");
       })
-      .catch(function () {
-        say("Не удалось сохранить. Попробуйте ещё раз.");
+      .catch(function (err) {
+        say("Не удалось сохранить. " + (err && err.message ? err.message : "Попробуйте ещё раз."));
       });
   }
 

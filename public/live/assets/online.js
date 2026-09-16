@@ -70,8 +70,8 @@
   }
 
   function fetchBase() {
-    return fetch(API + "?hall=eq." + hall + "&select=base", {
-      headers: { apikey: KEY, Authorization: "Bearer " + KEY },
+    // apikey передаём в адресе: некоторые серверы/прокси срезают заголовки
+    return fetch(API + "?apikey=" + KEY + "&hall=eq." + hall + "&select=base&t=" + Date.now(), {
       cache: "no-store",
     })
       .then(function (r) {
