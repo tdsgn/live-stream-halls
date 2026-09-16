@@ -9,8 +9,9 @@
 
   var el = document.getElementById("online-value");
   if (!el) return;
-  var hall = el.getAttribute("data-hall");
-  var STORE = "forum-online-" + hall;
+  // счётчик общий для всех залов: одна запись в базе (hall = 1)
+  var hall = "1";
+  var STORE = "forum-online";
 
   var base = null; // базовое число из админки
   var shown = null; // отображаемое число
