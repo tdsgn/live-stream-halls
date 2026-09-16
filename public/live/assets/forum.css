@@ -520,7 +520,7 @@ a.switch__item:hover {
   height: 76px;
   border-radius: 999px;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 20%;
   filter: grayscale(1);
   border: 1px solid var(--border);
   flex-shrink: 0;
