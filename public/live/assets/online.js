@@ -3,8 +3,9 @@
 
   var API = "https://lpifvflyusncrplzotte.supabase.co/rest/v1/hall_counters";
   var KEY = "sb_publishable_71nOHPGjKJLAjunoL43pqA__qE3XYMc";
-  var DRIFT_MS = 10000; // каждые 10 секунд шаг
-  var DRIFT_MAX = 5; // шаг ±1…5
+  var DRIFT_MS = 20000; // шаг каждые 20 секунд
+  var UP_MAX = 5; // плюс: 1…5
+  var DOWN_MAX = 1; // минус: не больше 1
   var LIMIT = 200; // не уходим дальше чем на 200 от базового
   var STEPS = 5; // переход к новому базовому числу за 5 шагов
   var STEP_MS = 3000; // раз в 3 секунды
@@ -17,6 +18,7 @@
   var base = null; // базовое число из админки
   var shown = 0; // отображаемое число
   var timer = null; // таймер пошагового перехода
+  var reached = false; // базовое число уже точно достигнуто
 
   function format(n) {
     return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -36,7 +38,7 @@
 
   function save() {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ base: base, shown: shown }));
+      localStorage.setItem(STORE, JSON.stringify({ base: base, shown: shown, reached: reached }));
     } catch (e) {}
   }
 
@@ -55,14 +57,20 @@
   }
 
   function drift() {
-    if (base === null || base === 0 || timer !== null) return;
-    var step = 1 + Math.floor(Math.random() * DRIFT_MAX); // 1…5
-    if (Math.random() < 0.5) step = -step;
+    // Пока не дошли ровно до числа из админки — никакого рандома.
+    if (base === null || base === 0 || timer !== null || !reached) return;
+    var step;
+    if (Math.random() < 0.5) {
+      step = -(1 + Math.floor(Math.random() * DOWN_MAX)); // минус не больше 1
+    } else {
+      step = 1 + Math.floor(Math.random() * UP_MAX); // плюс 1…5
+    }
     render(clamp(shown + step));
   }
 
   function stepTo(target) {
     if (timer) clearInterval(timer);
+    reached = false;
     var from = shown;
     var i = 0;
     timer = setInterval(function () {
@@ -70,7 +78,9 @@
       if (i >= STEPS) {
         clearInterval(timer);
         timer = null;
-        render(target);
+        render(target); // точно пришли к числу из админки
+        reached = true;
+        save();
         return;
       }
       render(from + ((target - from) * i) / STEPS);
@@ -93,13 +103,16 @@
           var cached = load();
           if (
             cached &&
+            cached.reached === true &&
             cached.base === next &&
             cached.shown >= Math.max(0, next - LIMIT) &&
             cached.shown <= next + LIMIT
           ) {
+            reached = true;
             render(cached.shown);
           } else {
-            render(next);
+            reached = true;
+            render(next); // стартуем ровно с числа из админки
           }
         } else if (next !== base) {
           base = next;
@@ -111,5 +124,5 @@
 
   fetchBase();
   setInterval(fetchBase, 10000); // следим за изменениями из админки
-  setInterval(drift, DRIFT_MS); // каждые 10 секунд ±1…5
+  setInterval(drift, DRIFT_MS); // каждые 20 секунд: −1 или +1…5
 })();
